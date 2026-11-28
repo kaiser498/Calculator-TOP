@@ -50,10 +50,11 @@ buttons.forEach(button => {
             } else {
                 display.textContent += button.textContent;
             }
-        } else if ((/[^0-9]/.test(button.textContent)
+        } else if (/[^0-9]/.test(button.textContent)
             && button.textContent !== "C"
             && button.textContent !== "="
-            && button.textContent !== ".")) {
+            && button.textContent !== "."
+            && button.textContent !== "CE") {
             if (operator) {
                 if (display.textContent) {
                     num2 = Number.parseFloat(display.textContent);
@@ -89,6 +90,9 @@ buttons.forEach(button => {
             } else {
                 display.textContent += ".";
             }
+        } else if (button.textContent == "CE") {
+            display.textContent = display.textContent.slice(0, -1);
+            decimalBtn.disabled = false;
         }
     })
 })
