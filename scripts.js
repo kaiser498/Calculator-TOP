@@ -36,6 +36,7 @@ let theFlag = true;
 
 const display = document.querySelector("#display p");
 const buttons = document.querySelectorAll("button");
+const decimalBtn = document.querySelector("#decimalBtn");
 
 buttons.forEach(button => {
     button.addEventListener("click", () => {
@@ -51,7 +52,8 @@ buttons.forEach(button => {
             }
         } else if ((/[^0-9]/.test(button.textContent)
             && button.textContent !== "C"
-            && button.textContent !== "=")) {
+            && button.textContent !== "="
+            && button.textContent !== ".")) {
             if (operator) {
                 if (display.textContent) {
                     num2 = Number.parseFloat(display.textContent);
@@ -67,17 +69,26 @@ buttons.forEach(button => {
             }
             display.textContent = "";
             operator = button.textContent;
+            decimalBtn.disabled = false;
         } else if (button.textContent == "=") {
             num2 = Number.parseFloat(display.textContent);
             display.textContent = Number.parseFloat(
                 operate(num1, operator, num2).toFixed(4)
             );
             theFlag = true;
+            decimalBtn.disabled = false;
         } else if (button.textContent == "C") {
             display.textContent = "";
             num1 = "";
             num2 = "";
             operator = "";
+            decimalBtn.disabled = false;
+        } else if (button.textContent == ".") {
+            if (display.textContent.includes(".")) {
+                decimalBtn.disabled = true;
+            } else {
+                display.textContent += ".";
+            }
         }
     })
 })
