@@ -39,6 +39,16 @@ buttons.forEach(button => {
     button.addEventListener("click", () => {
         if (/[0-9]/.test(button.textContent)) {
             display.textContent += button.textContent;
+        } else if ((/[^0-9]/.test(button.textContent)
+            && button.textContent !== "C"
+            && button.textContent !== "=")) {
+            if (operator) {
+                num2 = Number.parseFloat(display.textContent);
+                display.textContent = operate(num1, operator, num2);
+            }
+            num1 = Number.parseFloat(display.textContent);
+            display.textContent = "";
+            operator = button.textContent;
         } 
     })
 })
