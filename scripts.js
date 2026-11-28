@@ -52,6 +52,11 @@ buttons.forEach(button => {
         } else if (button.textContent == "=") {
             num2 = Number.parseFloat(display.textContent);
             display.textContent = operate(num1, operator, num2);
+        } else if (button.textContent == "C") {
+            display.textContent = "";
+            num1 = "";
+            num2 = "";
+            operator = "";
         }
     })
 })
