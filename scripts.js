@@ -30,3 +30,15 @@ function operate(num1, operator, num2) {
             break;
     }
 }
+let num1, num2, operator;
+
+const display = document.querySelector("#display p");
+const buttons = document.querySelectorAll("button");
+
+buttons.forEach(button => {
+    button.addEventListener("click", () => {
+        if (/[0-9]/.test(button.textContent)) {
+            display.textContent += button.textContent;
+        } 
+    })
+})
