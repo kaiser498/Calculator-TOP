@@ -44,14 +44,14 @@ buttons.forEach(button => {
             && button.textContent !== "=")) {
             if (operator) {
                 num2 = Number.parseFloat(display.textContent);
-                display.textContent = operate(num1, operator, num2);
+                display.textContent = Number.parseFloat(operate(num1, operator, num2).toFixed(4));
             }
             num1 = Number.parseFloat(display.textContent);
             display.textContent = "";
             operator = button.textContent;
         } else if (button.textContent == "=") {
             num2 = Number.parseFloat(display.textContent);
-            display.textContent = operate(num1, operator, num2);
+            display.textContent = Number.parseFloat(operate(num1, operator, num2).toFixed(4));
         } else if (button.textContent == "C") {
             display.textContent = "";
             num1 = "";
