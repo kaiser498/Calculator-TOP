@@ -49,6 +49,9 @@ buttons.forEach(button => {
             num1 = Number.parseFloat(display.textContent);
             display.textContent = "";
             operator = button.textContent;
-        } 
+        } else if (button.textContent == "=") {
+            num2 = Number.parseFloat(display.textContent);
+            display.textContent = operate(num1, operator, num2);
+        }
     })
 })
