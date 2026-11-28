@@ -33,6 +33,7 @@ function operate(num1, operator, num2) {
 
 let num1, num2, operator;
 let theFlag = true;
+let equalPresent = false;
 
 const display = document.querySelector("#display p");
 const buttons = document.querySelectorAll("button");
@@ -49,6 +50,7 @@ buttons.forEach(button => {
                 theFlag = false;
             } else {
                 display.textContent += button.textContent;
+                equalPresent = false;
             }
         } else if (/[^0-9]/.test(button.textContent)
             && button.textContent !== "C"
@@ -72,12 +74,15 @@ buttons.forEach(button => {
             operator = button.textContent;
             decimalBtn.disabled = false;
         } else if (button.textContent == "=") {
-            num2 = Number.parseFloat(display.textContent);
-            display.textContent = Number.parseFloat(
-                operate(num1, operator, num2).toFixed(4)
-            );
-            theFlag = true;
-            decimalBtn.disabled = false;
+            if (!equalPresent) {
+                num2 = Number.parseFloat(display.textContent);
+                display.textContent = Number.parseFloat(
+                    operate(num1, operator, num2).toFixed(4)
+                );
+                theFlag = true;
+                decimalBtn.disabled = false;
+                equalPresent = true;
+            }
         } else if (button.textContent == "C") {
             display.textContent = "";
             num1 = "";
