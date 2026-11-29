@@ -86,3 +86,13 @@ buttons.forEach(button => {
         }
     })
 })
+
+document.addEventListener("keydown", (event) => {
+    const matchingButton = Array.from(buttons).find(
+        (btn) => btn.value.trim() === event.key
+    );
+    if (matchingButton) {
+        event.preventDefault();
+        matchingButton.click();
+    }
+})
