@@ -1,18 +1,7 @@
-function add(num1, num2) {
-    return num1 + num2;
-}
-
-function subtract(num1, num2) {
-    return num1 - num2;
-}
-
-function multiply(num1, num2) {
-    return num1 * num2;
-}
-
-function divide(num1, num2) {
-    return num1 / num2;
-}
+let add = (num1, num2) => (num1 + num2);
+let subtract = (num1, num2) => (num1 - num2);
+let multiply = (num1, num2) => (num1 * num2);
+let divide = (num1, num2) => (num1 / num2);
 
 function operate(num1, operator, num2) {
     switch (operator) {
@@ -52,11 +41,7 @@ buttons.forEach(button => {
                 display.textContent += button.textContent;
                 equalPresent = false;
             }
-        } else if (/[^0-9]/.test(button.textContent)
-            && button.textContent !== "C"
-            && button.textContent !== "="
-            && button.textContent !== "."
-            && button.textContent !== "CE") {
+        } else if (/[+\-*/]/.test(button.textContent)) {
             if (operator) {
                 if (display.textContent) {
                     num2 = Number.parseFloat(display.textContent);
